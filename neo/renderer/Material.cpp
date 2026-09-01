@@ -1957,6 +1957,16 @@ void idMaterial::ParseMaterial( idLexer &src ) {
 			ParseStage( src, trpDefault );
 			continue;
 		}
+		else if (token == "normalmap"
+				|| token == "roughnessmap"
+				|| token == "roughness"
+				|| token == "metallicmap"
+				|| token == "metallic") // BC new parameters
+		{
+			src.ReadTokenOnLine(&token);
+			desc = token.c_str();
+			continue;
+		}
 		else {
 			common->Warning( "unknown general material parameter '%s' in '%s'", token.c_str(), GetName() );
 			SetMaterialFlag( MF_DEFAULTED );
