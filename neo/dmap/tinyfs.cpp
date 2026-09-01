@@ -25,7 +25,7 @@ void TFS_ReadFile(const char *filename, void **buffer, int *outLength)
 	long length = ftell(f);
 	fseek(f, 0, SEEK_SET);
 
-	*buffer = malloc(length);
+	*buffer = malloc(length + 1); // EvanH
 	char *dst = (char*) *buffer;
 
 	int result = fread(dst, 1, length, f);
@@ -35,8 +35,11 @@ void TFS_ReadFile(const char *filename, void **buffer, int *outLength)
 		return;
 	}
 	
+	//EvanH Temporary fix for buffer overrun in CollisionModel_load
+	((__int8*)*buffer)[length] = 0;
+
 	if(outLength) {
-		*outLength = length;
+		*outLength = length + 1; //EvanH
 	}
 }
 

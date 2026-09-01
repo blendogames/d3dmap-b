@@ -785,8 +785,10 @@ void idDeclManagerLocal::Init( void ) {
 	RegisterDeclType( "material",			DECL_MATERIAL,		idDeclAllocator<idMaterial> );
 
 	RegisterDeclFolder( "materials",		".mtr",				DECL_MATERIAL );
-	RegisterDeclFolder( "skins",			".skin",			DECL_SKIN );
-	RegisterDeclFolder( "sound",			".sndshd",			DECL_SOUND );
+
+	// BC Remove these, as we're only registering material decls.
+	//RegisterDeclFolder( "skins",			".skin",			DECL_SKIN );
+	//RegisterDeclFolder( "sound",			".sndshd",			DECL_SOUND );
 
 	common->Printf( "------------------------------\n" );
 }
