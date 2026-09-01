@@ -664,20 +664,22 @@ void WriteOutputFile( void ) {
 		WriteOutputEntity( i );
 	}
 
+	// BC ignore shadowmodel for now:
+	
 	// write the shadow volumes
-	for ( i = 0 ; i < dmapGlobals.mapLights.Num() ; i++ ) {
-		mapLight_t	*light = dmapGlobals.mapLights[i];
-		if ( !light->shadowTris ) {
-			continue;
-		}
-
-		fprintf( procFile, "shadowModel { /* name = */ \"_prelight_%s\"\n\n", light->name );
-		WriteShadowTriangles( light->shadowTris );
-		fprintf( procFile, "}\n\n" );
-
-		R_FreeStaticTriSurf( light->shadowTris );
-		light->shadowTris = NULL;
-	}
+	//for ( i = 0 ; i < dmapGlobals.mapLights.Num() ; i++ ) {
+	//	mapLight_t	*light = dmapGlobals.mapLights[i];
+	//	if ( !light->shadowTris ) {
+	//		continue;
+	//	}
+	//
+	//	fprintf( procFile, "shadowModel { /* name = */ \"_prelight_%s\"\n\n", light->name );
+	//	WriteShadowTriangles( light->shadowTris );
+	//	fprintf( procFile, "}\n\n" );
+	//
+	//	R_FreeStaticTriSurf( light->shadowTris );
+	//	light->shadowTris = NULL;
+	//}
 
 	fclose(procFile);
 }
