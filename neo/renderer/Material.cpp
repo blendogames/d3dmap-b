@@ -2589,12 +2589,19 @@ idMaterial::DefaultDefinition
 */
 const char *idMaterial::DefaultDefinition() const {
 	return
-		"{\n"
+	//"{\n"
+	//"\t"	"{\n"
+	//"\t\t"		"blend\tblend\n"
+	//"\t\t"		"map\t\t_default\n"
+	//"\t"	"}\n"
+	//"}";
+
+	"{\n"
 	"\t"	"{\n"
-	"\t\t"		"blend\tblend\n"
-	"\t\t"		"map\t\t_default\n"
+	"\t\t"		"blend\tdiffusemap\n"
+	"\t\t"		"map\t\ttextures/walls/concrete02.png\n"
 	"\t"	"}\n"
-		"}";
+	"}";
 }
 
 
