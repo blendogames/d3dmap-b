@@ -2596,6 +2596,7 @@ const char *idMaterial::DefaultDefinition() const {
 	//"\t"	"}\n"
 	//"}";
 
+	// BC changing default texture to concrete, so that leaks are sealed.
 	"{\n"
 	"\t"	"{\n"
 	"\t\t"		"blend\tdiffusemap\n"
