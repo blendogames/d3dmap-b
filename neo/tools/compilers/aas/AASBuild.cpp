@@ -650,6 +650,7 @@ bool idAASBuild::Build( const idStr &fileName, const idAASSettings *settings ) {
 
 	startTime = Sys_Milliseconds();
 
+
 	Shutdown();
 
 	aasSettings = settings;
@@ -664,12 +665,13 @@ bool idAASBuild::Build( const idStr &fileName, const idAASSettings *settings ) {
 		return false;
 	}
 
+	// TODO: UN-comment this!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! is causing a crash, fix it
 	// check if this map has any entities that use this AAS file
-	if ( !CheckForEntities( mapFile, entityClassNames ) ) {
-		delete mapFile;
-		common->Printf( "no entities in map that use %s\n", settings->fileExtension.c_str() );
-		return true;
-	}
+	//if ( !CheckForEntities( mapFile, entityClassNames ) ) {
+	//	delete mapFile;
+	//	common->Printf( "no entities in map that use %s\n", settings->fileExtension.c_str() );
+	//	return true;
+	//}
 
 	// load map file brushes
 	brushList = AddBrushesForMapFile( mapFile, brushList );
@@ -892,7 +894,11 @@ void RunAAS_f( const idCmdArgs &args ) {
 	}
 
 	common->ClearWarnings( "compiling AAS" );
-	common->Printf("-- COMPILING AAS --");
+	common->Printf("\n");
+	common->Printf("===================\n");
+	common->Printf("== COMPILING AAS ==\n");
+	common->Printf("===================\n");
+	common->Printf("\n");
 
 	common->SetRefreshOnPrint( true );
 
@@ -954,12 +960,8 @@ void RunAAS_f( const idCmdArgs &args ) {
 	{
 		mapName = "maps/" + mapName;
 	}
-
-	common->Printf(mapName);
-
-	aas.Build( mapName, &settings );
-
 	
+	aas.Build( mapName, &settings );	
 
 
 	common->SetRefreshOnPrint( false );
