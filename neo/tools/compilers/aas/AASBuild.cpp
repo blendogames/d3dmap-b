@@ -673,6 +673,9 @@ bool idAASBuild::Build( const idStr &fileName, const idAASSettings *settings ) {
 	//	return true;
 	//}
 
+	// BC Hack
+	entityClassNames.AddUnique("info_player_start");
+
 	// load map file brushes
 	brushList = AddBrushesForMapFile( mapFile, brushList );
 
