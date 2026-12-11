@@ -937,7 +937,7 @@ void RunAAS_f( const idCmdArgs &args ) {
 	settings.gravityDir = settings.gravity;
 	settings.gravityValue = settings.gravityDir.Normalize();
 	settings.invGravityDir = -settings.gravityDir;
-	settings.fileExtension = "aas24";
+	settings.fileExtension = "aas32";
 	settings.numBoundingBoxes = 1;
 	settings.boundingBoxes[0] = idBounds(idVec3(-16, -16, 0), idVec3(16, 16, 72));
 	settings.usePatches = false;
@@ -1017,7 +1017,7 @@ void RunReach_f( const idCmdArgs &args ) {
 	settings.gravityDir = settings.gravity;
 	settings.gravityValue = settings.gravityDir.Normalize();
 	settings.invGravityDir = -settings.gravityDir;
-	settings.fileExtension = "aas24";
+	settings.fileExtension = "aas32";
 	settings.numBoundingBoxes = 1;
 	settings.boundingBoxes[0] = idBounds(idVec3(-16, -16, 0), idVec3(16,16,72));
 	settings.usePatches = false;
