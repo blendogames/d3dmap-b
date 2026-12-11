@@ -86,7 +86,6 @@ void help(char *exename)
 	printf("             4: SO_CLIP_SILS\n");
 	printf("             5: SO_SIL_OPTIMIZE\n\n");
 	
-	printf("No AAS support in this executable.\n");
 	printf("Extracted from the Doom 3 sourcecode, licensed under the GNU GPL v3.\n");
 	printf("See <https://github.com/TTimo/doom3.gpl/blob/master/COPYING.txt>\n");
 	printf("Information for this help text was taken from modwiki.net.\n");

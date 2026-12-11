@@ -1721,7 +1721,7 @@ bool idRenderModelStatic::ConvertMAToModelSurfaces (const struct maModel_s *ma )
 					normal = mesh->faces[j].vertexNormals[k];
 				}
 
-				//BSM: Todo: Fix the vertex colors
+				//BSM: Fix the vertex colors
 				// we may or may not have colors to compare
 				if ( mesh->faces[j].vertexColors[k] != -1 && mesh->faces[j].vertexColors[k] != -999 ) {
 
@@ -1775,7 +1775,7 @@ bool idRenderModelStatic::ConvertMAToModelSurfaces (const struct maModel_s *ma )
 		}
 
 		// an MA allows the texture coordinates to be scaled, translated, and rotated
-		//BSM: Todo: Does Maya support this and if so how
+		//BSM: Does Maya support this and if so how
 		//if ( ase->materials.Num() == 0 ) {
 			uOffset = vOffset = 0.0f;
 			uTiling = vTiling = 1.0f;

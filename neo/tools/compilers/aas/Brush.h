@@ -223,7 +223,7 @@ public:
 	void					WriteBrushList( const idBrushList &brushList );
 
 private:
-	idFile *				fp;
+	FILE*					fp; // BC
 	idStr					texture;
 	int						brushCount;
 };

@@ -16,6 +16,9 @@
     <Filter Include="CM">
       <UniqueIdentifier>{8d789155-5ccd-4b77-ad4e-da4469dca7b4}</UniqueIdentifier>
     </Filter>
+    <Filter Include="AAS">
+      <UniqueIdentifier>{4ed224bf-7822-49fb-9673-dbb01861d02c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="tools\compilers\dmap\dmap.h">
@@ -50,6 +53,30 @@
       <Filter>CM</Filter>
     </ClInclude>
     <ClInclude Include="dmap\dmap_cmdline.h" />
+    <ClInclude Include="tools\compilers\aas\AASBuild_local.h">
+      <Filter>AAS</Filter>
+    </ClInclude>
+    <ClInclude Include="tools\compilers\aas\AASCluster.h">
+      <Filter>AAS</Filter>
+    </ClInclude>
+    <ClInclude Include="tools\compilers\aas\AASFile.h">
+      <Filter>AAS</Filter>
+    </ClInclude>
+    <ClInclude Include="tools\compilers\aas\AASFile_local.h">
+      <Filter>AAS</Filter>
+    </ClInclude>
+    <ClInclude Include="tools\compilers\aas\AASFileManager.h">
+      <Filter>AAS</Filter>
+    </ClInclude>
+    <ClInclude Include="tools\compilers\aas\AASReach.h">
+      <Filter>AAS</Filter>
+    </ClInclude>
+    <ClInclude Include="tools\compilers\aas\Brush.h">
+      <Filter>AAS</Filter>
+    </ClInclude>
+    <ClInclude Include="tools\compilers\aas\BrushBSP.h">
+      <Filter>AAS</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="tools\compilers\dmap\dmap.cpp">
@@ -163,5 +190,44 @@
       <Filter>CM</Filter>
     </ClCompile>
     <ClCompile Include="dmap\dmap_cmdline.cpp" />
+    <ClCompile Include="tools\compilers\aas\AASBuild.cpp">
+      <Filter>AAS</Filter>
+    </ClCompile>
+    <ClCompile Include="tools\compilers\aas\AASBuild_file.cpp">
+      <Filter>AAS</Filter>
+    </ClCompile>
+    <ClCompile Include="tools\compilers\aas\AASBuild_gravity.cpp">
+      <Filter>AAS</Filter>
+    </ClCompile>
+    <ClCompile Include="tools\compilers\aas\AASBuild_ledge.cpp">
+      <Filter>AAS</Filter>
+    </ClCompile>
+    <ClCompile Include="tools\compilers\aas\AASBuild_merge.cpp">
+      <Filter>AAS</Filter>
+    </ClCompile>
+    <ClCompile Include="tools\compilers\aas\AASCluster.cpp">
+      <Filter>AAS</Filter>
+    </ClCompile>
+    <ClCompile Include="tools\compilers\aas\AASFile.cpp">
+      <Filter>AAS</Filter>
+    </ClCompile>
+    <ClCompile Include="tools\compilers\aas\AASFile_optimize.cpp">
+      <Filter>AAS</Filter>
+    </ClCompile>
+    <ClCompile Include="tools\compilers\aas\AASFile_sample.cpp">
+      <Filter>AAS</Filter>
+    </ClCompile>
+    <ClCompile Include="tools\compilers\aas\AASFileManager.cpp">
+      <Filter>AAS</Filter>
+    </ClCompile>
+    <ClCompile Include="tools\compilers\aas\AASReach.cpp">
+      <Filter>AAS</Filter>
+    </ClCompile>
+    <ClCompile Include="tools\compilers\aas\Brush.cpp">
+      <Filter>AAS</Filter>
+    </ClCompile>
+    <ClCompile Include="tools\compilers\aas\BrushBSP.cpp">
+      <Filter>AAS</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>

@@ -242,7 +242,7 @@ public:
 	bool						FromFile( const idStr &fileName );
 	bool						FromParser( idLexer &src );
 	bool						FromDict( const char *name, const idDict *dict );
-	bool						WriteToFile( idFile *fp ) const;
+	bool						WriteToFile( FILE* fp ) const;
 	bool						ValidForBounds( const idBounds &bounds ) const;
 	bool						ValidEntity( const char *classname ) const;
 

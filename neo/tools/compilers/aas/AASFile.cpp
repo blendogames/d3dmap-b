@@ -46,10 +46,13 @@ If you have questions concerning this license or the applicable additional terms
 Reachability_Write
 ================
 */
-bool Reachability_Write( idFile *fp, idReachability *reach ) {
-	fp->WriteFloatString( "\t\t%d %d (%f %f %f) (%f %f %f) %d %d",
-				(int) reach->travelType, (int) reach->toAreaNum, reach->start.x, reach->start.y, reach->start.z,
-				reach->end.x, reach->end.y, reach->end.z, reach->edgeNum, (int) reach->travelTime );
+bool Reachability_Write( FILE* fp, idReachability *reach ) {
+
+	fprintf(fp, "\t\t%d %d (%f %f %f) (%f %f %f) %d %d",
+		(int)reach->travelType, (int)reach->toAreaNum, reach->start.x, reach->start.y, reach->start.z,
+		reach->end.x, reach->end.y, reach->end.z, reach->edgeNum, (int)reach->travelTime);
+
+	
 	return true;
 }
 
@@ -96,16 +99,18 @@ void idReachability::CopyBase( idReachability &reach ) {
 Reachability_Special_Write
 ================
 */
-bool Reachability_Special_Write( idFile *fp, idReachability_Special *reach ) {
+bool Reachability_Special_Write( FILE* fp, idReachability_Special *reach ) {
 	int i;
 	const idKeyValue *keyValue;
 
-	fp->WriteFloatString( "\n\t\t{\n" );
+	fprintf(fp, "\n\t\t{\n");
+	
 	for ( i = 0; i < reach->dict.GetNumKeyVals(); i++ ) {
 		keyValue = reach->dict.GetKeyVal( i );
-		fp->WriteFloatString( "\t\t\t\"%s\" \"%s\"\n", keyValue->GetKey().c_str(), keyValue->GetValue().c_str() );
+		fprintf(fp, "\t\t\t\"%s\" \"%s\"\n", keyValue->GetKey().c_str(), keyValue->GetValue().c_str());
+		
 	}
-	fp->WriteFloatString( "\t\t}\n" );
+	fprintf(fp, "\t\t}\n");
 
 	return true;
 }
@@ -465,33 +470,33 @@ bool idAASSettings::FromDict( const char *name, const idDict *dict ) {
 idAASSettings::WriteToFile
 ============
 */
-bool idAASSettings::WriteToFile( idFile *fp ) const {
+bool idAASSettings::WriteToFile( FILE* fp ) const {
 	int i;
 
-	fp->WriteFloatString( "{\n" );
-	fp->WriteFloatString( "\tbboxes\n\t{\n" );
+	fprintf(fp, "{\n" );
+	fprintf(fp, "\tbboxes\n\t{\n" );
 	for ( i = 0; i < numBoundingBoxes; i++ ) {
-		fp->WriteFloatString( "\t\t(%f %f %f)-(%f %f %f)\n", boundingBoxes[i][0].x, boundingBoxes[i][0].y,
+		fprintf(fp, "\t\t(%f %f %f)-(%f %f %f)\n", boundingBoxes[i][0].x, boundingBoxes[i][0].y,
 						boundingBoxes[i][0].z, boundingBoxes[i][1].x, boundingBoxes[i][1].y, boundingBoxes[i][1].z );
 	}
-	fp->WriteFloatString( "\t}\n" );
-	fp->WriteFloatString( "\tusePatches = %d\n", usePatches );
-	fp->WriteFloatString( "\twriteBrushMap = %d\n", writeBrushMap );
-	fp->WriteFloatString( "\tplayerFlood = %d\n", playerFlood );
-	fp->WriteFloatString( "\tallowSwimReachabilities = %d\n", allowSwimReachabilities );
-	fp->WriteFloatString( "\tallowFlyReachabilities = %d\n", allowFlyReachabilities );
-	fp->WriteFloatString( "\tfileExtension = \"%s\"\n", fileExtension.c_str() );
-	fp->WriteFloatString( "\tgravity = (%f %f %f)\n", gravity.x, gravity.y, gravity.z );
-	fp->WriteFloatString( "\tmaxStepHeight = %f\n", maxStepHeight );
-	fp->WriteFloatString( "\tmaxBarrierHeight = %f\n", maxBarrierHeight );
-	fp->WriteFloatString( "\tmaxWaterJumpHeight = %f\n", maxWaterJumpHeight );
-	fp->WriteFloatString( "\tmaxFallHeight = %f\n", maxFallHeight );
-	fp->WriteFloatString( "\tminFloorCos = %f\n", minFloorCos );
-	fp->WriteFloatString( "\ttt_barrierJump = %d\n", tt_barrierJump );
-	fp->WriteFloatString( "\ttt_startCrouching = %d\n", tt_startCrouching );
-	fp->WriteFloatString( "\ttt_waterJump = %d\n", tt_waterJump );
-	fp->WriteFloatString( "\ttt_startWalkOffLedge = %d\n", tt_startWalkOffLedge );
-	fp->WriteFloatString( "}\n" );
+	fprintf(fp, "\t}\n" );
+	fprintf(fp, "\tusePatches = %d\n", usePatches );
+	fprintf(fp, "\twriteBrushMap = %d\n", writeBrushMap );
+	fprintf(fp, "\tplayerFlood = %d\n", playerFlood );
+	fprintf(fp, "\tallowSwimReachabilities = %d\n", allowSwimReachabilities );
+	fprintf(fp, "\tallowFlyReachabilities = %d\n", allowFlyReachabilities );
+	fprintf(fp, "\tfileExtension = \"%s\"\n", fileExtension.c_str() );
+	fprintf(fp, "\tgravity = (%f %f %f)\n", gravity.x, gravity.y, gravity.z );
+	fprintf(fp, "\tmaxStepHeight = %f\n", maxStepHeight );
+	fprintf(fp, "\tmaxBarrierHeight = %f\n", maxBarrierHeight );
+	fprintf(fp, "\tmaxWaterJumpHeight = %f\n", maxWaterJumpHeight );
+	fprintf(fp, "\tmaxFallHeight = %f\n", maxFallHeight );
+	fprintf(fp, "\tminFloorCos = %f\n", minFloorCos );
+	fprintf(fp, "\ttt_barrierJump = %d\n", tt_barrierJump );
+	fprintf(fp, "\ttt_startCrouching = %d\n", tt_startCrouching );
+	fprintf(fp, "\ttt_waterJump = %d\n", tt_waterJump );
+	fprintf(fp, "\ttt_startWalkOffLedge = %d\n", tt_startWalkOffLedge );
+	fprintf(fp, "}\n" );
 	return true;
 }
 
@@ -626,7 +631,7 @@ idAASFileLocal::Write
 */
 bool idAASFileLocal::Write( const idStr &fileName, unsigned int mapFileCRC ) {
 	int i, num;
-	idFile *aasFile;
+	FILE* aasFile; // BC
 	idReachability *reach;
 
 	common->Printf( "[Write AAS]\n" );
@@ -635,70 +640,71 @@ bool idAASFileLocal::Write( const idStr &fileName, unsigned int mapFileCRC ) {
 	name = fileName;
 	crc = mapFileCRC;
 
-	aasFile = fileSystem->OpenFileWrite( fileName, "fs_devpath" );
+	aasFile = fopen(fileName, "w"); // BC
+
 	if ( !aasFile ) {
 		common->Error( "Error opening %s", fileName.c_str() );
 		return false;
 	}
-
-	aasFile->WriteFloatString( "%s \"%s\"\n\n", AAS_FILEID, AAS_FILEVERSION );
-	aasFile->WriteFloatString( "%u\n\n", mapFileCRC );
+	
+	fprintf(aasFile, "%s \"%s\"\n\n", AAS_FILEID, AAS_FILEVERSION);
+	fprintf(aasFile,  "%u\n\n", mapFileCRC );
 
 	// write out the settings
-	aasFile->WriteFloatString( "settings\n" );
+	fprintf(aasFile, "settings\n" );
 	settings.WriteToFile( aasFile );
 
 	// write out planes
-	aasFile->WriteFloatString( "planes %d {\n", planeList.Num() );
+	fprintf(aasFile, "planes %d {\n", planeList.Num() );
 	for ( i = 0; i < planeList.Num(); i++ ) {
-		aasFile->WriteFloatString( "\t%d ( %f %f %f %f )\n", i,
+		fprintf(aasFile, "\t%d ( %f %f %f %f )\n", i,
 				planeList[i].Normal().x, planeList[i].Normal().y, planeList[i].Normal().z, planeList[i].Dist() );
 	}
-	aasFile->WriteFloatString( "}\n" );
+	fprintf(aasFile, "}\n" );
 
 	// write out vertices
-	aasFile->WriteFloatString( "vertices %d {\n", vertices.Num() );
+	fprintf(aasFile, "vertices %d {\n", vertices.Num() );
 	for ( i = 0; i < vertices.Num(); i++ ) {
-		aasFile->WriteFloatString( "\t%d ( %f %f %f )\n", i, vertices[i].x, vertices[i].y, vertices[i].z );
+		fprintf(aasFile, "\t%d ( %f %f %f )\n", i, vertices[i].x, vertices[i].y, vertices[i].z );
 	}
-	aasFile->WriteFloatString( "}\n" );
+	fprintf(aasFile, "}\n" );
 
 	// write out edges
-	aasFile->WriteFloatString( "edges %d {\n", edges.Num() );
+	fprintf(aasFile, "edges %d {\n", edges.Num() );
 	for ( i = 0; i < edges.Num(); i++ ) {
-		aasFile->WriteFloatString( "\t%d ( %d %d )\n", i, edges[i].vertexNum[0], edges[i].vertexNum[1] );
+		fprintf(aasFile, "\t%d ( %d %d )\n", i, edges[i].vertexNum[0], edges[i].vertexNum[1] );
 	}
-	aasFile->WriteFloatString( "}\n" );
+	fprintf(aasFile, "}\n" );
 
 	// write out edgeIndex
-	aasFile->WriteFloatString( "edgeIndex %d {\n", edgeIndex.Num() );
+	fprintf(aasFile, "edgeIndex %d {\n", edgeIndex.Num() );
 	for ( i = 0; i < edgeIndex.Num(); i++ ) {
-		aasFile->WriteFloatString( "\t%d ( %d )\n", i, edgeIndex[i] );
+		fprintf(aasFile, "\t%d ( %d )\n", i, edgeIndex[i] );
 	}
-	aasFile->WriteFloatString( "}\n" );
+	fprintf(aasFile, "}\n" );
 
 	// write out faces
-	aasFile->WriteFloatString( "faces %d {\n", faces.Num() );
+	fprintf(aasFile, "faces %d {\n", faces.Num() );
 	for ( i = 0; i < faces.Num(); i++ ) {
-		aasFile->WriteFloatString( "\t%d ( %d %d %d %d %d %d )\n", i, faces[i].planeNum, faces[i].flags,
+		fprintf(aasFile, "\t%d ( %d %d %d %d %d %d )\n", i, faces[i].planeNum, faces[i].flags,
 						faces[i].areas[0], faces[i].areas[1], faces[i].firstEdge, faces[i].numEdges );
 	}
-	aasFile->WriteFloatString( "}\n" );
+	fprintf(aasFile, "}\n" );
 
 	// write out faceIndex
-	aasFile->WriteFloatString( "faceIndex %d {\n", faceIndex.Num() );
+	fprintf(aasFile, "faceIndex %d {\n", faceIndex.Num() );
 	for ( i = 0; i < faceIndex.Num(); i++ ) {
-		aasFile->WriteFloatString( "\t%d ( %d )\n", i, faceIndex[i] );
+		fprintf(aasFile, "\t%d ( %d )\n", i, faceIndex[i] );
 	}
-	aasFile->WriteFloatString( "}\n" );
+	fprintf(aasFile, "}\n" );
 
 	// write out areas
-	aasFile->WriteFloatString( "areas %d {\n", areas.Num() );
+	fprintf(aasFile, "areas %d {\n", areas.Num() );
 	for ( i = 0; i < areas.Num(); i++ ) {
 		for ( num = 0, reach = areas[i].reach; reach; reach = reach->next ) {
 			num++;
 		}
-		aasFile->WriteFloatString( "\t%d ( %d %d %d %d %d %d ) %d {\n", i, areas[i].flags, areas[i].contents,
+		fprintf(aasFile, "\t%d ( %d %d %d %d %d %d ) %d {\n", i, areas[i].flags, areas[i].contents,
 						areas[i].firstFace, areas[i].numFaces, areas[i].cluster, areas[i].clusterAreaNum, num );
 		for ( reach = areas[i].reach; reach; reach = reach->next ) {
 			Reachability_Write( aasFile, reach );
@@ -707,44 +713,44 @@ bool idAASFileLocal::Write( const idStr &fileName, unsigned int mapFileCRC ) {
 					Reachability_Special_Write( aasFile, static_cast<idReachability_Special *>(reach) );
 					break;
 			}
-			aasFile->WriteFloatString( "\n" );
+			fprintf(aasFile, "\n" );
 		}
-		aasFile->WriteFloatString( "\t}\n" );
+		fprintf(aasFile, "\t}\n" );
 	}
-	aasFile->WriteFloatString( "}\n" );
+	fprintf(aasFile, "}\n" );
 
 	// write out nodes
-	aasFile->WriteFloatString( "nodes %d {\n", nodes.Num() );
+	fprintf(aasFile, "nodes %d {\n", nodes.Num() );
 	for ( i = 0; i < nodes.Num(); i++ ) {
-		aasFile->WriteFloatString( "\t%d ( %d %d %d )\n", i, nodes[i].planeNum, nodes[i].children[0], nodes[i].children[1] );
+		fprintf(aasFile, "\t%d ( %d %d %d )\n", i, nodes[i].planeNum, nodes[i].children[0], nodes[i].children[1] );
 	}
-	aasFile->WriteFloatString( "}\n" );
+	fprintf(aasFile, "}\n" );
 
 	// write out portals
-	aasFile->WriteFloatString( "portals %d {\n", portals.Num() );
+	fprintf(aasFile, "portals %d {\n", portals.Num() );
 	for ( i = 0; i < portals.Num(); i++ ) {
-		aasFile->WriteFloatString( "\t%d ( %d %d %d %d %d )\n", i, portals[i].areaNum, portals[i].clusters[0],
+		fprintf(aasFile, "\t%d ( %d %d %d %d %d )\n", i, portals[i].areaNum, portals[i].clusters[0],
 						portals[i].clusters[1], portals[i].clusterAreaNum[0], portals[i].clusterAreaNum[1] );
 	}
-	aasFile->WriteFloatString( "}\n" );
+	fprintf(aasFile, "}\n" );
 
 	// write out portalIndex
-	aasFile->WriteFloatString( "portalIndex %d {\n", portalIndex.Num() );
+	fprintf(aasFile, "portalIndex %d {\n", portalIndex.Num() );
 	for ( i = 0; i < portalIndex.Num(); i++ ) {
-		aasFile->WriteFloatString( "\t%d ( %d )\n", i, portalIndex[i] );
+		fprintf(aasFile, "\t%d ( %d )\n", i, portalIndex[i] );
 	}
-	aasFile->WriteFloatString( "}\n" );
+	fprintf(aasFile, "}\n" );
 
 	// write out clusters
-	aasFile->WriteFloatString( "clusters %d {\n", clusters.Num() );
+	fprintf(aasFile, "clusters %d {\n", clusters.Num() );
 	for ( i = 0; i < clusters.Num(); i++ ) {
-		aasFile->WriteFloatString( "\t%d ( %d %d %d %d )\n", i, clusters[i].numAreas, clusters[i].numReachableAreas,
+		fprintf(aasFile, "\t%d ( %d %d %d %d )\n", i, clusters[i].numAreas, clusters[i].numReachableAreas,
 							clusters[i].firstPortal, clusters[i].numPortals );
 	}
-	aasFile->WriteFloatString( "}\n" );
+	fprintf(aasFile, "}\n" );
 
 	// close file
-	fileSystem->CloseFile( aasFile );
+	fclose(aasFile); // BC
 
 	common->Printf( "done.\n" );
 

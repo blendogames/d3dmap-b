@@ -1512,7 +1512,8 @@ idBrushMap::idBrushMap( const idStr &fileName, const idStr &ext ) {
 
 	common->Printf( "writing %s...\n", qpath.c_str() );
 
-	fp = fileSystem->OpenFileWrite( qpath, "fs_devpath" );
+	fp = fopen(qpath, "w"); // BC
+
 	if ( !fp ) {
 		common->Error( "Couldn't open %s\n", qpath.c_str() );
 		return;
@@ -1520,9 +1521,10 @@ idBrushMap::idBrushMap( const idStr &fileName, const idStr &ext ) {
 
 	texture = "textures/washroom/btile01";
 
-	fp->WriteFloatString( "Version %1.2f\n", (float) CURRENT_MAP_VERSION );
-	fp->WriteFloatString( "{\n" );
-	fp->WriteFloatString( "\"classname\" \"worldspawn\"\n" );
+	// BC
+	fprintf(fp, "Version %1.2f\n", (float)CURRENT_MAP_VERSION);
+	fprintf(fp, "{\n");
+	fprintf(fp, "\"classname\" \"worldspawn\"\n");
 
 	brushCount = 0;
 }
@@ -1536,8 +1538,9 @@ idBrushMap::~idBrushMap( void ) {
 	if ( !fp ) {
 		return;
 	}
-	fp->WriteFloatString( "}\n" );
-	fileSystem->CloseFile( fp );
+	fprintf(fp, "}\n"); // BC
+	
+	fclose(fp); // BC
 }
 
 /*
@@ -1553,15 +1556,16 @@ void idBrushMap::WriteBrush( const idBrush *brush ) {
 		return;
 	}
 
-	fp->WriteFloatString( "// primitive %d\n{\nbrushDef3\n{\n", brushCount++ );
+	fprintf(fp, "// primitive %d\n{\nbrushDef3\n{\n", brushCount++);
+	
 
 	for ( i = 0; i < brush->GetNumSides(); i++ ) {
 		side = brush->GetSide( i );
-		fp->WriteFloatString( " ( %f %f %f %f ) ", side->GetPlane()[0], side->GetPlane()[1], side->GetPlane()[2], -side->GetPlane().Dist() );
-		fp->WriteFloatString( "( ( 0.031250 0 0 ) ( 0 0.031250 0 ) ) %s 0 0 0\n", texture.c_str() );
 
+		fprintf(fp, " ( %f %f %f %f ) ", side->GetPlane()[0], side->GetPlane()[1], side->GetPlane()[2], -side->GetPlane().Dist());
+		fprintf(fp, "( ( 0.031250 0 0 ) ( 0 0.031250 0 ) ) %s 0 0 0\n", texture.c_str());
 	}
-	fp->WriteFloatString( "}\n}\n" );
+	fprintf(fp, "}\n}\n");
 }
 
 /*

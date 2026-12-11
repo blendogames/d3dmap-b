@@ -1363,7 +1363,7 @@ leads from the outside leaf to a specific occupied leaf.
 void idBrushBSP::LeakFile( const idStr &fileName ) {
 	int count, next, s;
 	idVec3 mid;
-	idFile *lineFile;
+	FILE* lineFile; // BC
 	idBrushBSPNode *node, *nextNode;
 	idBrushBSPPortal *p, *nextPortal;
 	idStr qpath, name;
@@ -1377,7 +1377,8 @@ void idBrushBSP::LeakFile( const idStr &fileName ) {
 
 	common->Printf( "writing %s...\n", qpath.c_str() );
 
-	lineFile = fileSystem->OpenFileWrite( qpath, "fs_devpath" );
+	lineFile = fopen(qpath, "w"); // BC
+
 	if ( !lineFile ) {
 		common->Error( "Couldn't open %s\n", qpath.c_str() );
 		return;
@@ -1399,14 +1400,19 @@ void idBrushBSP::LeakFile( const idStr &fileName ) {
 		}
 		node = nextNode;
 		mid = nextPortal->winding->GetCenter();
-		lineFile->Printf( "%f %f %f\n", mid[0], mid[1], mid[2] );
+
+		//lineFile->Printf( "%f %f %f\n", mid[0], mid[1], mid[2] );
+		fprintf(lineFile, "%f %f %f\n", mid[0], mid[1], mid[2]); // BC is fprintf same as Printf ?
+
 		count++;
 	}
 
 	// add the origin of the entity from which the leak was found
-	lineFile->Printf( "%f %f %f\n", leakOrigin[0], leakOrigin[1], leakOrigin[2] );
+	// 
+	//lineFile->Printf( "%f %f %f\n", leakOrigin[0], leakOrigin[1], leakOrigin[2] );
+	fprintf(lineFile, "%f %f %f\n", leakOrigin[0], leakOrigin[1], leakOrigin[2]);  // BC is fprintf same as Printf ?
 
-	fileSystem->CloseFile( lineFile );
+	fclose(lineFile); // BC
 }
 
 /*
