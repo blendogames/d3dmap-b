@@ -665,16 +665,14 @@ bool idAASBuild::Build( const idStr &fileName, const idAASSettings *settings ) {
 		return false;
 	}
 
-	// TODO: UN-comment this!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! is causing a crash, fix it
+	// TODO: This is a hack -- skipping this function and just shoving in the player start entity.
 	// check if this map has any entities that use this AAS file
 	//if ( !CheckForEntities( mapFile, entityClassNames ) ) {
 	//	delete mapFile;
 	//	common->Printf( "no entities in map that use %s\n", settings->fileExtension.c_str() );
 	//	return true;
 	//}
-
-	// BC Hack
-	entityClassNames.AddUnique("info_player_start");
+	entityClassNames.AddUnique("info_player_start"); // BC Hack; remove 
 
 	// load map file brushes
 	brushList = AddBrushesForMapFile( mapFile, brushList );
@@ -934,14 +932,14 @@ void RunAAS_f( const idCmdArgs &args ) {
 	//}
 
 
-	// TODO: is this ok????
+	// TODO: don't hardcode this...
 	settings.gravity = idVec3(0, 0, -1050);
 	settings.gravityDir = settings.gravity;
 	settings.gravityValue = settings.gravityDir.Normalize();
 	settings.invGravityDir = -settings.gravityDir;
 	settings.fileExtension = "aas24";
 	settings.numBoundingBoxes = 1;
-	settings.boundingBoxes[0] = idBounds(idVec3(-12, -12, 0), idVec3(12, 12, 74));
+	settings.boundingBoxes[0] = idBounds(idVec3(-16, -16, 0), idVec3(16, 16, 72));
 	settings.usePatches = false;
 	settings.writeBrushMap = 0;
 	settings.playerFlood = 0;
@@ -951,7 +949,7 @@ void RunAAS_f( const idCmdArgs &args ) {
 	settings.maxBarrierHeight = 49;
 	settings.maxWaterJumpHeight = 20;
 	settings.maxFallHeight = 64;
-	settings.minFloorCos = 0.69f;
+	settings.minFloorCos = 0.7f;
 	settings.tt_barrierJump = 100;
 	settings.tt_startCrouching = 100;
 	settings.tt_waterJump = 100;
@@ -1014,15 +1012,14 @@ void RunReach_f( const idCmdArgs &args ) {
 	//	}
 	//}
 
-	// BC TODO: is this right????
-	// BC See: idAASSettings::FromDict in AASFile.cpp
-	settings.gravity = idVec3(0,0,-1050);
+	// BC TODO: don't hardcode this...
+	settings.gravity = idVec3(0, 0, -1050);
 	settings.gravityDir = settings.gravity;
 	settings.gravityValue = settings.gravityDir.Normalize();
 	settings.invGravityDir = -settings.gravityDir;
 	settings.fileExtension = "aas24";
 	settings.numBoundingBoxes = 1;
-	settings.boundingBoxes[0] = idBounds(idVec3(-12, -12, 0), idVec3(12,12,74));
+	settings.boundingBoxes[0] = idBounds(idVec3(-16, -16, 0), idVec3(16,16,72));
 	settings.usePatches = false;
 	settings.writeBrushMap = 0;
 	settings.playerFlood = 0;
@@ -1032,7 +1029,7 @@ void RunReach_f( const idCmdArgs &args ) {
 	settings.maxBarrierHeight = 49;
 	settings.maxWaterJumpHeight = 20;
 	settings.maxFallHeight = 64;
-	settings.minFloorCos = 0.69f;
+	settings.minFloorCos = 0.7f;
 	settings.tt_barrierJump = 100;
 	settings.tt_startCrouching = 100;
 	settings.tt_waterJump = 100;
