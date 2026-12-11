@@ -572,7 +572,7 @@ bool idAASBuild::CheckForEntities( const idMapFile *mapFile, idStrList &entityCl
 	int		i;
 	idStr	classname;
 
-	com_editors |= EDITOR_AAS;
+	//com_editors |= EDITOR_AAS; // BC comment out
 
 	for ( i = 0; i < mapFile->GetNumEntities(); i++ ) {
 		if ( !mapFile->GetEntity(i)->epairs.GetString( "classname", "", classname ) ) {
@@ -584,7 +584,7 @@ bool idAASBuild::CheckForEntities( const idMapFile *mapFile, idStrList &entityCl
 		}
 	}
 
-	com_editors &= ~EDITOR_AAS;
+	//com_editors &= ~EDITOR_AAS; //BC comment out
 
 	return ( entityClassNames.Num() != 0 );
 }
@@ -892,97 +892,80 @@ void RunAAS_f( const idCmdArgs &args ) {
 	}
 
 	common->ClearWarnings( "compiling AAS" );
+	common->Printf("-- COMPILING AAS --");
 
 	common->SetRefreshOnPrint( true );
 
 	// get the aas settings definitions
-	const idDict *dict = gameEdit->FindEntityDefDict( "aas_types", false );
-	if ( !dict ) {
-		common->Error( "Unable to find entityDef for 'aas_types'" );
+	//const idDict *dict = gameEdit->FindEntityDefDict( "aas_types", false );
+	//if ( !dict ) {
+	//	common->Error( "Unable to find entityDef for 'aas_types'" );
+	//}
+	//
+	//const idKeyValue *kv = dict->MatchPrefix( "type" );
+	//while( kv != NULL ) {
+	//	const idDict *settingsDict = gameEdit->FindEntityDefDict( kv->GetValue(), false );
+	//	if ( !settingsDict ) {
+	//		common->Warning( "Unable to find '%s' in def/aas.def", kv->GetValue().c_str() );
+	//	} else {
+	//		settings.FromDict( kv->GetValue(), settingsDict );
+	//		i = ParseOptions( args, settings );
+	//		mapName = args.Argv(i);
+	//		mapName.BackSlashesToSlashes();
+	//		if ( mapName.Icmpn( "maps/", 4 ) != 0 ) {
+	//			mapName = "maps/" + mapName;
+	//		}
+	//		aas.Build( mapName, &settings );
+	//	}
+	//
+	//	kv = dict->MatchPrefix( "type", kv );
+	//	if ( kv ) {
+	//		common->Printf( "=======================================================\n" );
+	//	}
+	//}
+
+
+	// TODO: is this ok????
+	settings.gravity = idVec3(0, 0, -1050);
+	settings.gravityDir = settings.gravity;
+	settings.gravityValue = settings.gravityDir.Normalize();
+	settings.invGravityDir = -settings.gravityDir;
+	settings.fileExtension = "aas24";
+	settings.numBoundingBoxes = 1;
+	settings.boundingBoxes[0] = idBounds(idVec3(-12, -12, 0), idVec3(12, 12, 74));
+	settings.usePatches = false;
+	settings.writeBrushMap = 0;
+	settings.playerFlood = 0;
+	settings.allowSwimReachabilities = 0;
+	settings.allowFlyReachabilities = 0;
+	settings.maxStepHeight = 18;
+	settings.maxBarrierHeight = 49;
+	settings.maxWaterJumpHeight = 20;
+	settings.maxFallHeight = 64;
+	settings.minFloorCos = 0.69f;
+	settings.tt_barrierJump = 100;
+	settings.tt_startCrouching = 100;
+	settings.tt_waterJump = 100;
+	settings.tt_startWalkOffLedge = 100;
+
+	mapName = args.Argv(1);
+	mapName.BackSlashesToSlashes();
+	if ( mapName.Icmpn( "maps/", 4 ) != 0 )
+	{
+		mapName = "maps/" + mapName;
 	}
 
-	const idKeyValue *kv = dict->MatchPrefix( "type" );
-	while( kv != NULL ) {
-		const idDict *settingsDict = gameEdit->FindEntityDefDict( kv->GetValue(), false );
-		if ( !settingsDict ) {
-			common->Warning( "Unable to find '%s' in def/aas.def", kv->GetValue().c_str() );
-		} else {
-			settings.FromDict( kv->GetValue(), settingsDict );
-			i = ParseOptions( args, settings );
-			mapName = args.Argv(i);
-			mapName.BackSlashesToSlashes();
-			if ( mapName.Icmpn( "maps/", 4 ) != 0 ) {
-				mapName = "maps/" + mapName;
-			}
-			aas.Build( mapName, &settings );
-		}
+	common->Printf(mapName);
 
-		kv = dict->MatchPrefix( "type", kv );
-		if ( kv ) {
-			common->Printf( "=======================================================\n" );
-		}
-	}
+	aas.Build( mapName, &settings );
+
+	
+
+
 	common->SetRefreshOnPrint( false );
 	common->PrintWarnings();
 }
 
-/*
-============
-RunAASDir_f
-============
-*/
-void RunAASDir_f( const idCmdArgs &args ) {
-	int i;
-	idAASBuild aas;
-	idAASSettings settings;
-	idFileList *mapFiles;
-
-	if ( args.Argc() <= 1 ) {
-		common->Printf( "runAASDir <folder>\n" );
-		return;
-	}
-
-	common->ClearWarnings( "compiling AAS" );
-
-	common->SetRefreshOnPrint( true );
-
-	// get the aas settings definitions
-	const idDict *dict = gameEdit->FindEntityDefDict( "aas_types", false );
-	if ( !dict ) {
-		common->Error( "Unable to find entityDef for 'aas_types'" );
-	}
-
-	// scan for .map files
-	mapFiles = fileSystem->ListFiles( idStr("maps/") + args.Argv(1), ".map" );
-
-	// create AAS files for all the .map files
-	for ( i = 0; i < mapFiles->GetNumFiles(); i++ ) {
-		if ( i ) {
-			common->Printf( "=======================================================\n" );
-		}
-
-		const idKeyValue *kv = dict->MatchPrefix( "type" );
-		while( kv != NULL ) {
-			const idDict *settingsDict = gameEdit->FindEntityDefDict( kv->GetValue(), false );
-			if ( !settingsDict ) {
-				common->Warning( "Unable to find '%s' in def/aas.def", kv->GetValue().c_str() );
-			} else {
-				settings.FromDict( kv->GetValue(), settingsDict );
-				aas.Build( idStr( "maps/" ) + args.Argv( 1 ) + "/" + mapFiles->GetFile( i ), &settings );
-			}
-
-			kv = dict->MatchPrefix( "type", kv );
-			if ( kv ) {
-				common->Printf( "=======================================================\n" );
-			}
-		}
-	}
-
-	fileSystem->FreeFileList( mapFiles );
-
-	common->SetRefreshOnPrint( false );
-	common->PrintWarnings();
-}
 
 /*
 ============
@@ -1004,27 +987,55 @@ void RunReach_f( const idCmdArgs &args ) {
 	common->SetRefreshOnPrint( true );
 
 	// get the aas settings definitions
-	const idDict *dict = gameEdit->FindEntityDefDict( "aas_types", false );
-	if ( !dict ) {
-		common->Error( "Unable to find entityDef for 'aas_types'" );
-	}
+	//const idDict *dict = gameEdit->FindEntityDefDict( "aas_types", false );
+	//if ( !dict ) {
+	//	common->Error( "Unable to find entityDef for 'aas_types'" );
+	//}
+	//
+	//const idKeyValue *kv = dict->MatchPrefix( "type" );
+	//while( kv != NULL ) {
+	//	const idDict *settingsDict = gameEdit->FindEntityDefDict( kv->GetValue(), false );
+	//	if ( !settingsDict ) {
+	//		common->Warning( "Unable to find '%s' in def/aas.def", kv->GetValue().c_str() );
+	//	} else {
+	//		settings.FromDict( kv->GetValue(), settingsDict );
+	//		i = ParseOptions( args, settings );
+	//		aas.BuildReachability( idStr("maps/") + args.Argv(i), &settings );
+	//	}
+	//
+	//	kv = dict->MatchPrefix( "type", kv );
+	//	if ( kv ) {
+	//		common->Printf( "=======================================================\n" );
+	//	}
+	//}
 
-	const idKeyValue *kv = dict->MatchPrefix( "type" );
-	while( kv != NULL ) {
-		const idDict *settingsDict = gameEdit->FindEntityDefDict( kv->GetValue(), false );
-		if ( !settingsDict ) {
-			common->Warning( "Unable to find '%s' in def/aas.def", kv->GetValue().c_str() );
-		} else {
-			settings.FromDict( kv->GetValue(), settingsDict );
-			i = ParseOptions( args, settings );
-			aas.BuildReachability( idStr("maps/") + args.Argv(i), &settings );
-		}
+	// BC TODO: is this right????
+	// BC See: idAASSettings::FromDict in AASFile.cpp
+	settings.gravity = idVec3(0,0,-1050);
+	settings.gravityDir = settings.gravity;
+	settings.gravityValue = settings.gravityDir.Normalize();
+	settings.invGravityDir = -settings.gravityDir;
+	settings.fileExtension = "aas24";
+	settings.numBoundingBoxes = 1;
+	settings.boundingBoxes[0] = idBounds(idVec3(-12, -12, 0), idVec3(12,12,74));
+	settings.usePatches = false;
+	settings.writeBrushMap = 0;
+	settings.playerFlood = 0;
+	settings.allowSwimReachabilities = 0;
+	settings.allowFlyReachabilities = 0;
+	settings.maxStepHeight = 18;
+	settings.maxBarrierHeight = 49;
+	settings.maxWaterJumpHeight = 20;
+	settings.maxFallHeight = 64;
+	settings.minFloorCos = 0.69f;
+	settings.tt_barrierJump = 100;
+	settings.tt_startCrouching = 100;
+	settings.tt_waterJump = 100;
+	settings.tt_startWalkOffLedge = 100;	
 
-		kv = dict->MatchPrefix( "type", kv );
-		if ( kv ) {
-			common->Printf( "=======================================================\n" );
-		}
-	}
+
+	//aas.BuildReachability( idStr("maps/") + args.Argv(1), &settings );
+	common->Printf(args.Argv(1));
 
 	common->SetRefreshOnPrint( false );
 	common->PrintWarnings();

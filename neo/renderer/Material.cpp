@@ -2563,7 +2563,7 @@ idMaterial::SetDefaultText
 */
 bool idMaterial::SetDefaultText( void ) {
 	// if there exists an image with the same name
-	if ( 1 ) { //fileSystem->ReadFile( GetName(), NULL ) != -1 ) {
+	if ( 1 ) {
 		char generated[2048];
 		idStr::snPrintf( generated, sizeof( generated ), 
 						"material %s // IMPLICITLY GENERATED\n"
