@@ -366,8 +366,27 @@ void Dmap( const idCmdArgs &args ) {
 		}
 
 		if ( !noAAS && !region ) {
-			// create AAS files
-			RunAAS_f( args );
+
+			// BC this is a kludge. Just checks if there's a flood entity, to
+			// determine if AAS gets built.
+			bool shouldMakeAAS = false;
+			for (i = 0; i < dmapGlobals.dmapFile->GetNumEntities(); i++)
+			{
+				idMapEntity* ent = dmapGlobals.dmapFile->GetEntity(i);
+
+				const idKeyValue* keyvalue = ent->epairs.FindKey("classname");
+
+				if (!strcmp(keyvalue->GetValue(), "aas_flood_32"))
+				{
+					shouldMakeAAS = true;
+				}
+			}
+
+			if (shouldMakeAAS)
+			{
+				// create AAS files
+				RunAAS_f( args );
+			}
 		}
 	}
 
