@@ -336,6 +336,13 @@ void Dmap( const idCmdArgs &args ) {
 
 	FreeDMapFile();
 
+	// BC if there's a leak, end with exitcode 1
+	if (leaked)
+	{
+		exit(1);
+		return;
+	}
+
 	common->Printf( "%i total shadow triangles\n", dmapGlobals.totalShadowTriangles );
 	common->Printf( "%i total shadow verts\n", dmapGlobals.totalShadowVerts );
 
